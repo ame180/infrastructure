@@ -22,12 +22,13 @@ jobs:
             tag: latest
           - image: nginx-php
             tag: latest
-          - image: mariadb
-            tag: latest
           # Pinned release series: moves with patch releases and config changes, never across series.
           - image: mariadb
             tag: '12.3'
             build-args: MARIADB_VERSION=12.3
+          - image: mysql
+            tag: '8.4'
+            build-args: MYSQL_VERSION=8.4
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
