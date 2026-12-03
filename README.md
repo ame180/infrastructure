@@ -18,3 +18,13 @@ Below is a list of images managed in this repository. Each image has its own dir
   - **Tags**: `12.3` (current LTS series). A series tag follows patch releases and config changes, but never moves to another series.
 - **mysql**: A MySQL instance optimized for minimal base memory usage, with a healthcheck for Compose `service_healthy` dependencies. Healthcheck authenticates with `MYSQL_USER` and `MYSQL_PASSWORD`.
   - **Tags**: `8.4` (current LTS series). Same series rule as `mariadb`; there is no `latest` tag.
+
+## Platforms
+
+Images are built for `linux/amd64` only, matching the servers they run on. Compose files in consuming repos don't set `platform:`. On an ARM machine (e.g. Apple silicon), where `docker compose pull` fails with `no matching manifest for linux/arm64/v8`, add a gitignored local override instead, for example `compose.override.yaml`:
+
+```yaml
+services:
+  mysql:
+    platform: linux/amd64
+```
